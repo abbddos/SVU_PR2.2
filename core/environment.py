@@ -1,4 +1,6 @@
 import numpy as np
+from scipy.integrate import solve_ivp
+import dynamics
 
 class Environment:
     def __init__(self, craft, target_state, disturbance = None, dt=0.01 ):
@@ -6,10 +8,12 @@ class Environment:
         self.disturbance = disturbance 
         self.target_state = np.asarray(target_state, dtype=float)
         self.dt = dt
+        self.t = 0.0
+        self.x = craft.x0
 
-        if self.target_state.shape != (6,):
+        if self.target_state.shape != (7,):
             raise ValueError(
-                f"target must be shape (6,) = [qx, qy, qz, wx, wy, wz], "
+                f"target state must be shape (7,) = [qw, qx, qy, qz, wx, wy, wz], "
                 f"got {self.target_state.shape}"
             )
 
@@ -48,6 +52,35 @@ class Environment:
         if i >= n - 1:
             return self.disturbance[:, -1]
         return (1 - frac) * self.disturbance[:, i] + frac * self.disturbance[:, i + 1]
+
+
+    def reset(self):
+        self.t = 0.0
+        self.x = self.craft.x0
+        return self.x.copy()   
+
+
+    def step(self, torque, dt=None):
+        if dt is None:
+            dt = self.dt 
+
+        sol = solve_ivp(
+            dynamics.rhs,
+            (self.t, self.t + dt),
+            self.x,
+            args=(
+                torque,
+                self.craft.J,
+                self.craft.J_inv,
+                self.disturbance_at,
+            ),
+            method="RK45",
+        )
+
+        self.x = sol.y[:, -1]
+        self.x[:4] /= np.linalg.norm(self.x[:4])
+        self.t += dt
+        return self.x.copy()
 
 
     @property
@@ -96,7 +129,7 @@ if __name__ == "__main__":
     
     env = Environment(
     craft=craft,
-    target_state=np.zeros(6),
+    target_state=np.zeros(7),
     disturbance=np.array([[0.1, 0.2], [0.0, 0.0], [0.0, 0.0]]),
     )
     

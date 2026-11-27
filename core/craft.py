@@ -97,4 +97,4 @@ if __name__ == "__main__":
         shape_vector=(0.3, 0.2, 0.5),
     )
 
-    print(craft)
+    print(craft.x0)
