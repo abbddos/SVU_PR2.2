@@ -6,7 +6,7 @@ model and a shared evaluation protocol.
 
 **Course:** PR2 — Intelligent Systems and Artificial Intelligence
 **Institution:** Syrian Virtual University — F25
-**Supervisor:** Dr. Yushra Abara
+**Supervisor:** Dr. Bushra Abara
 **Student:** Abdul Rahman Ziad Al-Sabbagh
 
 ---
