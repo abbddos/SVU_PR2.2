@@ -1,6 +1,6 @@
 import numpy as np
 from scipy.integrate import solve_ivp
-import dynamics
+from . import dynamics
 
 class Environment:
     def __init__(self, craft, target_state, disturbance = None, dt=0.01 ):
