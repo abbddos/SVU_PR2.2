@@ -94,6 +94,7 @@ pexpect==4.9.0
 pillow==13.0.0
 platformdirs==4.14.8
 pluggy==1.7.0
+-e git+https://github.com/abbddos/SVU_PR2.2.git@7d4eb9c9c224df8d11550b9b4df0b5ea7eb948a6#egg=pr2_attitude
 prometheus_client==0.26.0
 prompt_toolkit==3.0.53
 psutil==7.2.2
