@@ -28,10 +28,10 @@ def setup():
 
     #define disturbances...
     dist_table = sine_bias(
-        n_samples=6000,
+        n_samples=3000,
         dt=0.01,
         amplitudes=[[0.5], [0.5], [0.5]],  # 0.5 Nm push
-        frequencies=[[50.0], [35.0], [52.0]], # Oscillation speed
+        frequencies=[[51.5], [32.5], [25.5]], # Oscillation speed
         phases=[[0.0], [0.0], [0.0]],
         bias=[0.2, 0.2, 0.2],              # Constant wind
     )
@@ -49,7 +49,7 @@ def setup():
     t_start = 0.0
     t_belly = 5.0      # Command: flip to belly
     t_upright = 20.0   # Command: flip upright
-    t_end = 60.0
+    t_end = 30.0
 
     waypoints = [
         (t_start, x_start),
@@ -124,7 +124,7 @@ def expand_to_7state(x_hist_6):
     return x_hist_7
 
 
-def loop(craft, A_sys, B_sys, K, dist_table, waypoints, dt = 0.01, duration = 60.0):
+def loop(craft, A_sys, B_sys, K, dist_table, waypoints, dt = 0.01, duration = 30.0):
     
     steps = int(duration/dt)
     x = craft.x0[[1, 2, 3, 4, 5, 6]].copy()
@@ -165,7 +165,7 @@ def main():
 
     t_hist, x_hist_6, u_hist, target_hist = loop(
         craft, A_sys, B_sys, K, dist_table, waypoints,
-        dt=0.01, duration=60.0
+        dt=0.01, duration=30.0
     )
 
     x_hist_7 = expand_to_7state(x_hist_6)

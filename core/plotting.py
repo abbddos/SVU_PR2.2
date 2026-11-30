@@ -44,13 +44,13 @@ def plot_omega(history_t, history_x):
     fig.suptitle("angular velocity vs Time")
     
     axes[0].plot(t, wx, '-r', label=r"$\omega_x$")
-    axes[0].set_ylabel("rad/sec")
+    axes[0].set_ylabel(r"$\omega_x (rad/sec)$")
         
     axes[1].plot(t, wy, '-g', label=r"$\omega_y$")
-    axes[1].set_ylabel("rad/sec")
+    axes[1].set_ylabel(r"$\omega_y (rad/sec)$")
         
     axes[2].plot(t, wz, '-b', label=r"$\omega_z$")
-    axes[2].set_ylabel("rad/sec")
+    axes[2].set_ylabel(r"$\omega_z (rad/sec)$")
         
     plt.tight_layout()
     plt.show(block=False)
@@ -67,13 +67,13 @@ def plot_torque(history_t, history_u):
     fig.suptitle("Control Torque vs Time")
     
     axes[0].plot(t, ux, '-r')
-    axes[0].set_ylabel(r"\(\tau_x\) (Nm)")
+    axes[0].set_ylabel(r"$\tau_x (Nm)$")
         
     axes[1].plot(t, uy, '-g')
-    axes[1].set_ylabel(r"\(\tau_y\) (Nm)")
+    axes[1].set_ylabel(r"$\tau_y (Nm)$")
         
     axes[2].plot(t, uz, '-b')
-    axes[2].set_ylabel(r"\(\tau_z\) (Nm)")
+    axes[2].set_ylabel(r"$\tau_z (Nm)$")
     axes[2].set_xlabel("Time (s)") 
         
     plt.tight_layout()
