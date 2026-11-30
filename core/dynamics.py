@@ -26,3 +26,18 @@ def rhs(t, x, torque, J, J_inv, disturbance_at):
 
     return np.concatenate([q_dot, omega_dot])
 
+
+def state_derivative(x, u, A, B):
+    """Open-loop linear state derivative, No target tracking."""
+    x_dot = A @ x + B @ u
+    return x_dot 
+
+
+def state_derivative_fb(x, K, target, u_dist, A, B):
+    """Closed-loop linear state derivative with target tracking."""
+    error = x - target
+    x_dot = (A - B @ K) @ error + B @ u_dist
+    return x_dot
+
+
+

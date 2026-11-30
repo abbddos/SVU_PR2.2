@@ -17,16 +17,16 @@ def plot_attitude(history_t, history_x):
     fig, axes = plt.subplots(4, 1, figsize=(10, 8), sharex=True)
     fig.suptitle("Attitude (Quaternion Elements) vs Time")
 
-    axes[0].plot(t, qw, label="qw")
+    axes[0].plot(t, qw, '-k', label="qw")
     axes[0].set_ylabel("qw")
     
-    axes[1].plot(t, qx, label="qx")
+    axes[1].plot(t, qx, '-r', label="qx")
     axes[1].set_ylabel("qx")
     
-    axes[2].plot(t, qy, label="qy")
+    axes[2].plot(t, qy, '-g', label="qy")
     axes[2].set_ylabel("qy")
     
-    axes[3].plot(t, qz, label="qz")
+    axes[3].plot(t, qz, '-b', label="qz")
     axes[3].set_ylabel("qz")
     axes[3].set_xlabel("Time (s)")
 
@@ -43,13 +43,13 @@ def plot_omega(history_t, history_x):
     fig, axes = plt.subplots(3, 1, figsize=(10, 8), sharex=True)
     fig.suptitle("angular velocity vs Time")
     
-    axes[0].plot(t, wx, label=r"$\omega_x$")
+    axes[0].plot(t, wx, '-r', label=r"$\omega_x$")
     axes[0].set_ylabel("rad/sec")
         
-    axes[1].plot(t, wy, label=r"$\omega_y$")
+    axes[1].plot(t, wy, '-g', label=r"$\omega_y$")
     axes[1].set_ylabel("rad/sec")
         
-    axes[2].plot(t, wz, label=r"$\omega_z$")
+    axes[2].plot(t, wz, '-b', label=r"$\omega_z$")
     axes[2].set_ylabel("rad/sec")
         
     plt.tight_layout()
@@ -66,13 +66,13 @@ def plot_torque(history_t, history_u):
     fig, axes = plt.subplots(3, 1, figsize=(10, 8), sharex=True)
     fig.suptitle("Control Torque vs Time")
     
-    axes[0].plot(t, ux)
+    axes[0].plot(t, ux, '-r')
     axes[0].set_ylabel(r"\(\tau_x\) (Nm)")
         
-    axes[1].plot(t, uy)
+    axes[1].plot(t, uy, '-g')
     axes[1].set_ylabel(r"\(\tau_y\) (Nm)")
         
-    axes[2].plot(t, uz)
+    axes[2].plot(t, uz, '-b')
     axes[2].set_ylabel(r"\(\tau_z\) (Nm)")
     axes[2].set_xlabel("Time (s)") 
         
