@@ -31,7 +31,7 @@ def setup():
         n_samples=3000,
         dt=0.01,
         amplitudes=[[0.5], [0.5], [0.5]],  # 0.5 Nm push
-        frequencies=[[51.5], [32.5], [25.5]], # Oscillation speed
+        frequencies=[[50.0], [35.0], [52.0]], # Oscillation speed
         phases=[[0.0], [0.0], [0.0]],
         bias=[0.2, 0.2, 0.2],              # Constant wind
     )
@@ -139,7 +139,7 @@ def loop(craft, A_sys, B_sys, K, dist_table, waypoints, dt = 0.01, duration = 30
         if np.dot(x[:3], target[:3]) < 0:
             target_adj[:3] = -target[:3]
 
-        u_ctrl = -K @ x 
+        u_ctrl = -K @ (x - target_adj) 
         u_dist = get_disturbance(t_now, dt, dist_table)
 
         # 5. Log
