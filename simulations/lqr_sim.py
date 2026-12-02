@@ -40,6 +40,9 @@ def setup():
     #define target states (waypoints) ...
     x_start = craft.x0[[1,2,3,4,5,6]].copy()
 
+    q_transition =  Quaternion([0.80, 0.05, 0.25, 0.30])
+    x_transition = np.concatenate([q_transition.elements[1:], [0.0, 0.0, 0.0]])
+    
     q_belly = Quaternion(axis=[0, 1, 0], angle=np.pi/2)
     x_belly = np.concatenate([q_belly.elements[1:], [0.0, 0.0, 0.0]])
 
@@ -47,12 +50,14 @@ def setup():
     x_upright = np.concatenate([q_upright.elements[1:], [0.0, 0.0, 0.0]])
 
     t_start = 0.0
-    t_belly = 5.0      # Command: flip to belly
+    t_transition = 5.0
+    t_belly = 10.0      # Command: flip to belly
     t_upright = 20.0   # Command: flip upright
     t_end = 30.0
 
     waypoints = [
         (t_start, x_start),
+        (t_transition, x_transition),
         (t_belly, x_belly),
         (t_upright, x_upright),
     ]

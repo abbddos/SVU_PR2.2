@@ -19,16 +19,21 @@ def plot_attitude(history_t, history_x):
 
     axes[0].plot(t, qw, '-k', label="qw")
     axes[0].set_ylabel("qw")
+    axes[0].grid(True)
+
     
     axes[1].plot(t, qx, '-r', label="qx")
     axes[1].set_ylabel("qx")
+    axes[1].grid(True)
     
     axes[2].plot(t, qy, '-g', label="qy")
     axes[2].set_ylabel("qy")
+    axes[2].grid(True)
     
     axes[3].plot(t, qz, '-b', label="qz")
     axes[3].set_ylabel("qz")
     axes[3].set_xlabel("Time (s)")
+    axes[3].grid(True)
 
     plt.tight_layout()
     plt.show(block=False)
@@ -45,12 +50,15 @@ def plot_omega(history_t, history_x):
     
     axes[0].plot(t, wx, '-r', label=r"$\omega_x$")
     axes[0].set_ylabel(r"$\omega_x (rad/sec)$")
+    axes[0].grid(True)
         
     axes[1].plot(t, wy, '-g', label=r"$\omega_y$")
     axes[1].set_ylabel(r"$\omega_y (rad/sec)$")
+    axes[1].grid(True)
         
     axes[2].plot(t, wz, '-b', label=r"$\omega_z$")
     axes[2].set_ylabel(r"$\omega_z (rad/sec)$")
+    axes[2].grid(True)
         
     plt.tight_layout()
     plt.show(block=False)
@@ -68,13 +76,16 @@ def plot_torque(history_t, history_u):
     
     axes[0].plot(t, ux, '-r')
     axes[0].set_ylabel(r"$\tau_x (Nm)$")
+    axes[0].grid(True)
         
     axes[1].plot(t, uy, '-g')
     axes[1].set_ylabel(r"$\tau_y (Nm)$")
+    axes[1].grid(True)
         
     axes[2].plot(t, uz, '-b')
     axes[2].set_ylabel(r"$\tau_z (Nm)$")
     axes[2].set_xlabel("Time (s)") 
+    axes[2].grid(True)
         
     plt.tight_layout()
     plt.show(block=False)
