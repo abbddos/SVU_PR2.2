@@ -171,3 +171,4 @@ def animate(history_t, history_x, shape_vector, title, max_frames=500):
     anim = FuncAnimation(fig, update, frames=500, interval=10)
     
     plt.show(block=False)
+    return anim

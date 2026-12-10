@@ -178,7 +178,7 @@ def main():
     plot_attitude(t_hist, x_hist_7)
     plot_omega(t_hist, x_hist_7)
     plot_torque(t_hist, u_hist)
-    animate(t_hist, x_hist_7, craft.shape_vector, "LQR Belly flop Response", max_frames=500)
+    anim = animate(t_hist, x_hist_7, craft.shape_vector, "LQR Belly flop Response", max_frames=500)
 
     plt.show(block=True)
 
