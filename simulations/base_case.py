@@ -72,7 +72,7 @@ def main():
     plot_attitude(history_t, history_x)
     plot_omega(history_t, history_x)
     plot_torque(history_t, history_u)
-    animate(history_t, history_x, craft.shape_vector, "Free Tumbling", max_frames=500)
+    anim = animate(history_t, history_x, craft.shape_vector, "Free Tumbling", max_frames=500)
     plt.show(block=True)
 
 
