@@ -1,9 +1,11 @@
+aiosqlite==0.22.1
 anyio==4.16.0
 argon2-cffi==25.1.0
 argon2-cffi-bindings==26.2.0
 arrow==1.4.0
 asttokens==3.0.2
 async-lru==2.4.0
+asyncua==3.0.1
 attrs==26.1.0
 babel==2.19.0
 beautifulsoup4==4.15.0
@@ -15,6 +17,7 @@ charset-normalizer==3.5.3
 comm==0.2.3
 contourpy==1.4.0
 control==0.10.2
+cryptography==51.0.1
 cuda-bindings==13.5.0
 cuda-pathfinder==1.9.1
 cuda-toolkit==13.2.2
@@ -64,6 +67,7 @@ MarkupSafe==3.0.4
 matplotlib==3.11.2
 matplotlib-inline==0.2.2
 mistune==3.4.0
+ml_dtypes==0.7.0
 mpmath==1.3.0
 nbclient==0.11.0
 nbconvert==7.17.2
@@ -88,6 +92,7 @@ nvidia-nccl-cu13==2.30.7
 nvidia-nvjitlink==13.5.37
 nvidia-nvshmem-cu13==3.7.2
 nvidia-nvtx==13.2.86
+onnx==1.24.0
 packaging==26.4
 pandas==3.1.1
 pandocfilters==1.5.1
@@ -96,9 +101,10 @@ pexpect==4.9.0
 pillow==13.0.0
 platformdirs==4.14.8
 pluggy==1.7.0
--e git+https://github.com/abbddos/SVU_PR2.2.git@4f3db699e126eda419b9cda5168abe95c640ffeb#egg=pr2_attitude
+-e git+https://github.com/abbddos/SVU_PR2.2.git@704b4437176223e6eba3022a5a92514a36be6ad5#egg=pr2_attitude
 prometheus_client==0.26.0
 prompt_toolkit==3.0.53
+protobuf==7.37.1
 psutil==7.2.2
 ptyprocess==0.7.0
 pure_eval==0.2.4
@@ -109,6 +115,7 @@ pyquaternion==0.9.9
 pytest==9.2.0
 python-dateutil==4.0.0
 python-json-logger==4.2.0
+pytz==2026.6
 PyYAML==6.0.4
 pyzmq==27.3.0
 referencing==0.37.0
@@ -122,6 +129,7 @@ Send2Trash==2.2.0
 setuptools==84.2.1
 six==1.17.0
 slycot==0.7.1
+sortedcontainers==2.4.0
 soupsieve==4.1.3
 stack-data==0.6.3
 sympy==1.14.0
