@@ -175,12 +175,6 @@ def main():
 
     x_hist_7 = expand_to_7state(x_hist_6)
 
-    q_transition =  Quaternion([0.80, 0.05, 0.25, 0.30])
-    x_transition = np.concatenate([q_transition.elements[1:], [0.0, 0.0, 0.0]])
-
-    idx = int(6.0 / 0.01)
-    print("LQR  qv:", x_hist_6[idx, :3], "  ω:", x_hist_6[idx, 3:6], "  target qv:", x_transition[:3])
-
     plot_attitude(t_hist, x_hist_7)
     plot_omega(t_hist, x_hist_7)
     plot_torque(t_hist, u_hist)
